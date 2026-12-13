@@ -19,7 +19,8 @@ For an English-speaking audience, point at `/en` instead of `/`.
 Links to the shop use [the homepage campaign](https://wear.suslicketeam.com/?utm_source=suslicketeam&utm_medium=referral&utm_campaign=wear&utm_content=home_hero) across RU, KK and EN.
 The `utm_content` value identifies the link. In the studio's Rybbit dashboard,
 filter the `wear_click` event by `placement` using the same values. This counts
-outbound clicks. The shop's Rybbit configuration excludes query strings.
+outbound clicks. In the shop's Rybbit dashboard, campaign attribution depends on
+the shop's `trackUrlParams` setting. The studio's click event works independently.
 
 | Location | utm_content |
 |----------|-------------|
