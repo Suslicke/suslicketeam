@@ -33,3 +33,18 @@ export function getPublicCases(): CaseItem[] {
 export function getCaseBySlug(slug: string): CaseItem | undefined {
   return cases.find((c) => c.slug === (slug as CaseSlug));
 }
+
+/** Only tag outbound WEAR links. Keep the canonical URL clean for JSON-LD. */
+export function getCaseLiveLink(item: CaseItem, placement: string) {
+  if (item.slug !== "wear") return { href: item.url };
+  const url = new URL(item.url);
+  url.searchParams.set("utm_source", "suslicketeam");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", "wear");
+  url.searchParams.set("utm_content", placement);
+  return {
+    href: url.href,
+    "data-rybbit-event": "wear_click",
+    "data-rybbit-prop-placement": placement,
+  };
+}

@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { iconMap } from "@/components/sections/icon-map";
 import { routing } from "@/i18n/routing";
 import { siteConfig, type Locale } from "@/lib/config";
-import { getCaseBySlug, getServiceBySlug, getServices } from "@/lib/content";
+import { getCaseBySlug, getCaseLiveLink, getServiceBySlug, getServices } from "@/lib/content";
 import type { CaseSlug } from "@/content/cases";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbLd, serviceLd } from "@/lib/structured-data";
@@ -219,7 +219,7 @@ export default async function ServiceDetailPage({
                     result={tcase(`${c.slug}.result`)}
                     tags={c.tags}
                     year={c.year}
-                    url={c.url}
+                    liveLink={getCaseLiveLink(c, "service_cases")}
                     nda={c.nda}
                     ndaLabel={tc("nda")}
                     detailsLabel={tcp("details")}

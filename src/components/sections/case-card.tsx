@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, Lock } from "lucide-react";
 import { CursorGlow } from "@/components/motion/cursor-glow";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/routing";
+import type { getCaseLiveLink } from "@/lib/content";
 
 export interface CaseCardProps {
   slug: string;
@@ -10,7 +11,7 @@ export interface CaseCardProps {
   result: string;
   tags: readonly string[];
   year: number;
-  url: string;
+  liveLink: ReturnType<typeof getCaseLiveLink>;
   detailsLabel: string;
   liveLabel: string;
   /** Confidential case — renders an "Под NDA" badge instead of a live link. */
@@ -30,7 +31,7 @@ export function CaseCard({
   result,
   tags,
   year,
-  url,
+  liveLink,
   detailsLabel,
   liveLabel,
   nda,
@@ -70,9 +71,9 @@ export function CaseCard({
               <Lock className="size-3.5" />
               {ndaLabel}
             </span>
-          ) : url ? (
+          ) : liveLink.href ? (
             <a
-              href={url}
+              {...liveLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"

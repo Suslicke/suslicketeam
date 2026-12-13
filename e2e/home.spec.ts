@@ -21,7 +21,10 @@ test.describe("home page", () => {
     expect(html).toContain("приносят клиентов");
     expect(html).toContain("https://wear.suslicketeam.com/");
     const shop = page.locator("main a").first();
-    await expect(shop).toHaveAttribute("href", "https://wear.suslicketeam.com/");
+    const wear = "https://wear.suslicketeam.com/?utm_source=suslicketeam&utm_medium=referral&utm_campaign=wear&utm_content=";
+    await expect(shop).toHaveAttribute("href", wear + "home_hero");
+    await expect(shop).toHaveAttribute("data-rybbit-event", "wear_click");
+    await expect(shop).toHaveAttribute("data-rybbit-prop-placement", "home_hero");
     await expect(shop).toContainText("Перейти в магазин");
     await expect(shop).toBeInViewport();
 
@@ -44,7 +47,8 @@ test.describe("home page", () => {
     // Live-projects section: "open site" links point to real, verifiable
     // project URLs the visitor can open and check.
     await expect(page.getByText("Живые проекты, а не")).toBeVisible();
-    await expect(page.locator('a[href="https://wear.suslicketeam.com/"]')).toHaveCount(3);
+    await expect(page.locator(`a[href="${wear}home_featured"]`)).toHaveCount(1);
+    await expect(page.locator(`a[href="${wear}home_live_projects"]`)).toHaveCount(1);
     await expect(page.locator('a[href="https://exchange-bridge.com"]')).toHaveCount(0);
 
     // FAQ accordion expands on click.

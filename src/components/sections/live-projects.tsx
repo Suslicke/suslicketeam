@@ -5,7 +5,7 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Card } from "@/components/ui/card";
 import { CASE_DISPLAY_NAMES } from "@/content/cases";
-import { getPublicCases } from "@/lib/content";
+import { getCaseLiveLink, getPublicCases } from "@/lib/content";
 
 /**
  * Honest social proof: a dense grid of every live project the visitor can open
@@ -40,7 +40,7 @@ export async function LiveProjects() {
                 </div>
 
                 <a
-                  href={project.url}
+                  {...getCaseLiveLink(project, "home_live_projects")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"

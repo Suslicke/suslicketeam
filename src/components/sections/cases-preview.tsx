@@ -6,7 +6,7 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { CaseCard } from "@/components/sections/case-card";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Link } from "@/i18n/routing";
-import { getFeaturedCases } from "@/lib/content";
+import { getCaseLiveLink, getFeaturedCases } from "@/lib/content";
 
 /**
  * Featured-case preview grid. Each card shows the title, tech tags, a one-line
@@ -36,7 +36,7 @@ export async function CasesPreview() {
                 result={tc(`${c.slug}.result`)}
                 tags={c.tags}
                 year={c.year}
-                url={c.url}
+                liveLink={getCaseLiveLink(c, "home_featured")}
                 detailsLabel={t("details")}
                 liveLabel={t("live")}
                 nda={c.nda}

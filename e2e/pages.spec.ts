@@ -37,7 +37,7 @@ test.describe("inner pages", () => {
     // A prominent live-link button to the production site (rel=noopener).
     const live = page.locator("a[data-live-link]");
     await expect(live).toBeVisible();
-    await expect(live).toHaveAttribute("href", "https://wear.suslicketeam.com/");
+    await expect(live).toHaveAttribute("href", "https://wear.suslicketeam.com/?utm_source=suslicketeam&utm_medium=referral&utm_campaign=wear&utm_content=case_detail");
     await expect(live).toHaveAttribute("rel", /noopener/);
   });
 

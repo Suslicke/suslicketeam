@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { buttonVariants } from "@/components/ui/button";
 import { wearCase } from "@/content/cases";
+import { getCaseLiveLink } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export async function WearCover() {
@@ -11,7 +12,7 @@ export async function WearCover() {
 
   return (
     <a
-      href={wearCase.url}
+      {...getCaseLiveLink(wearCase, "home_hero")}
       target="_blank"
       rel="noopener noreferrer"
       className="group relative isolate block overflow-hidden bg-[#101010] text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"

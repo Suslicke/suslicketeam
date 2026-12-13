@@ -14,6 +14,23 @@ PostHog. The root `/` redirect preserves query params, so the clean root works.
 
 For an English-speaking audience, point at `/en` instead of `/`.
 
+## SuslickeTEAM WEAR
+
+Links to the shop use [the homepage campaign](https://wear.suslicketeam.com/?utm_source=suslicketeam&utm_medium=referral&utm_campaign=wear&utm_content=home_hero) across RU, KK and EN.
+The `utm_content` value identifies the link. In the studio's Rybbit dashboard,
+filter the `wear_click` event by `placement` using the same values. This counts
+outbound clicks. The shop's Rybbit configuration excludes query strings.
+
+| Location | utm_content |
+|----------|-------------|
+| Homepage cover | `home_hero` |
+| Featured cases | `home_featured` |
+| Live projects | `home_live_projects` |
+| Portfolio | `portfolio` |
+| WEAR case page | `case_detail` |
+| Related cases | `related_cases` |
+| Service page | `service_cases` |
+
 ## Instagram
 | Placement | Link |
 |-----------|------|

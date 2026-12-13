@@ -8,7 +8,7 @@ import { PageCta } from "@/components/sections/page-cta";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { siteConfig, type Locale } from "@/lib/config";
-import { getCases } from "@/lib/content";
+import { getCaseLiveLink, getCases } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbLd } from "@/lib/structured-data";
 
@@ -77,7 +77,7 @@ export default async function CasesPage({
                   result={tcase(`${c.slug}.result`)}
                   tags={c.tags}
                   year={c.year}
-                  url={c.url}
+                  liveLink={getCaseLiveLink(c, "portfolio")}
                   detailsLabel={t("details")}
                   liveLabel={t("live")}
                   nda={c.nda}

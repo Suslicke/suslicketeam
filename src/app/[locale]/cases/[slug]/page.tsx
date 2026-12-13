@@ -12,7 +12,7 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { routing } from "@/i18n/routing";
 import { siteConfig, type Locale } from "@/lib/config";
-import { getCaseBySlug, getCases } from "@/lib/content";
+import { getCaseBySlug, getCaseLiveLink, getCases } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbLd, creativeWorkLd } from "@/lib/structured-data";
 
@@ -150,7 +150,7 @@ export default async function CaseDetailPage({
                   className="h-11 bg-brand px-6 text-base text-brand-foreground hover:bg-brand/90"
                 >
                   <a
-                    href={item.url}
+                    {...getCaseLiveLink(item, "case_detail")}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-live-link
@@ -254,7 +254,7 @@ export default async function CaseDetailPage({
                     result={tcase(`${c.slug}.result`)}
                     tags={c.tags}
                     year={c.year}
-                    url={c.url}
+                    liveLink={getCaseLiveLink(c, "related_cases")}
                     detailsLabel={tcp("details")}
                     liveLabel={tcp("live")}
                     nda={c.nda}
