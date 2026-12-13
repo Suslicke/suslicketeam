@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "suslicketeam",
   "main": ".open-next/worker.js",
+  // next-themes serializes a function into HTML, where Wrangler's __name helper is absent.
+  "keep_names": false,
   "compatibility_date": "2025-03-25",
   // `nodejs_compat` is required by OpenNext. `global_fetch_strictly_public`
   // makes server-side `fetch()` of same-zone URLs behave like a public request

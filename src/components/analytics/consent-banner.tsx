@@ -1,9 +1,10 @@
 "use client";
 
-import posthog from "posthog-js";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 
+import { GaScripts } from "./ga-scripts";
+import { PostHogPageview } from "./posthog-pageview";
 import { Button } from "@/components/ui/button";
 
 const CONSENT_KEY = "sl_consent";
@@ -37,49 +38,15 @@ function storeConsent(decision: ConsentDecision): void {
  */
 export function ConsentBanner() {
   const t = useTranslations("consent");
-  const [visible, setVisible] = useState(false);
+  const [consent, setConsent] = useState<ConsentDecision | null>();
 
   useEffect(() => {
-    // Only decide visibility on the client to avoid hydration mismatch.
-    if (readStoredConsent() === null) {
-      setVisible(true);
-    }
+    setConsent(readStoredConsent());
   }, []);
 
   function decide(decision: ConsentDecision) {
     storeConsent(decision);
-    setVisible(false);
-
-    const granted = decision === "granted";
-
-    // GA4 Consent Mode v2 update. Keep ad storage denied — analytics only.
-    try {
-      window.gtag?.("consent", "update", {
-        analytics_storage: granted ? "granted" : "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-    } catch {
-      // gtag may be absent (no GA id) — that's fine, nothing to update.
-    }
-
-    // PostHog opt-in / opt-out. Methods exist only when the SDK initialized.
-    try {
-      if (posthog.__loaded) {
-        if (granted) {
-          posthog.opt_in_capturing();
-          // The manual $pageview effect only fires on *subsequent* navigations,
-          // so capture the current (landing) page now that capturing is enabled
-          // — otherwise the entry pageview is lost when consent is granted.
-          posthog.capture("$pageview");
-        } else {
-          posthog.opt_out_capturing();
-        }
-      }
-    } catch {
-      // SDK not loaded (no key) — graceful no-op.
-    }
+    setConsent(decision);
 
     // Broadcast the decision so consent-deferred trackers (Yandex Metrika has no
     // native consent mode, so it only loads its tag now) can initialise without
@@ -93,7 +60,17 @@ export function ConsentBanner() {
     }
   }
 
-  if (!visible) return null;
+  if (consent === "granted") {
+    return (
+      <>
+        <GaScripts />
+        <Suspense fallback={null}>
+          <PostHogPageview />
+        </Suspense>
+      </>
+    );
+  }
+  if (consent !== null) return null;
 
   return (
     <div

@@ -1,6 +1,34 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("analytics", () => {
+  test("keeps the initial cover and defers analytics until consent", async ({ page }) => {
+    const requests: string[] = [];
+    page.on("request", (req) => {
+      const host = new URL(req.url()).hostname;
+      if (host.endsWith(".posthog.com") || host === "www.googletagmanager.com") {
+        requests.push(host);
+      }
+    });
+    await page.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        const cover = document.querySelector('img[src*="wear-portal"]');
+        if (cover) {
+          Object.assign(window, { originalCover: cover });
+          observer.disconnect();
+        }
+      });
+      observer.observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("/ru");
+    const banner = page.getByTestId("consent-banner");
+    await expect(banner).toBeVisible();
+    expect(requests).toEqual([]);
+    await banner.getByRole("button", { name: "Принять" }).click();
+    await expect(banner).toBeHidden();
+    const cover = page.locator('img[src*="wear-portal"]');
+    expect(await cover.evaluate((img) => img === Reflect.get(window, "originalCover"))).toBe(true);
+  });
+
   test("renders the page and gracefully no-ops PostHog without a key", async ({
     page,
   }) => {

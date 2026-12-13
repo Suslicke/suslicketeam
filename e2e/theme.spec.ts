@@ -2,10 +2,12 @@ import { expect, test } from "@playwright/test";
 
 test.describe("theme", () => {
   test("applies dark theme on first paint without flash", async ({ page }) => {
+    // Keep React from repairing a broken inline theme script during hydration.
+    await page.route("**/_next/static/chunks/*.js", (route) => route.abort());
     await page.goto("/ru");
-    // The blocking script injected by next-themes must set `dark` before
-    // first paint — assert immediately without waiting for hydration.
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.goto("/sites/demo-dental");
+    await expect(page.locator("html")).toHaveClass(/light/);
   });
 
   test("toggles to light and persists across reload", async ({ page }) => {

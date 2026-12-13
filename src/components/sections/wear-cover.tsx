@@ -24,6 +24,7 @@ export async function WearCover() {
             alt=""
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-[63%_top] sm:object-[center_25%]"
           />
         </div>

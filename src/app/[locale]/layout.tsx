@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { CloudflareAnalytics } from "@/components/analytics/cloudflare-analytics";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
-import { GaScripts } from "@/components/analytics/ga-scripts";
-import { PostHogProvider } from "@/components/analytics/posthog-provider";
+import { GaConsentDefault } from "@/components/analytics/ga-scripts";
 import { RybbitAnalytics } from "@/components/analytics/rybbit-analytics";
 import { SentryLoader } from "@/components/analytics/sentry-loader";
 import { UtmCapture } from "@/components/analytics/utm-capture";
@@ -83,6 +82,8 @@ export default async function LocaleLayout({
 
   // Enable static rendering.
   setRequestLocale(locale);
+  // Only send namespaces used by Client Components to the browser.
+  const { common, meta, consent, errors, home, qrWelcome, leadForm } = await getMessages();
 
   return (
     <html
@@ -91,7 +92,7 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
       <body className="antialiased">
-        <GaScripts />
+        <GaConsentDefault />
         <CloudflareAnalytics />
         <RybbitAnalytics />
         <YandexMetrika />
@@ -99,19 +100,19 @@ export default async function LocaleLayout({
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
         <JsonLd data={localBusinessLd()} />
-        <NextIntlClientProvider>
+        <NextIntlClientProvider
+          messages={{ common, meta, consent, errors, home, qrWelcome, leadForm }}
+        >
           <ThemeProvider>
-            <PostHogProvider>
-              <UtmCapture />
-              <QrWelcome />
-              <div className="flex min-h-screen flex-col">
-                <SiteHeader />
-                <div className="flex-1">{children}</div>
-                <SiteFooter />
-              </div>
-              <StickyMessenger />
-              <ConsentBanner />
-            </PostHogProvider>
+            <UtmCapture />
+            <QrWelcome />
+            <div className="flex min-h-screen flex-col">
+              <SiteHeader />
+              <div className="flex-1">{children}</div>
+              <SiteFooter />
+            </div>
+            <StickyMessenger />
+            <ConsentBanner />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
