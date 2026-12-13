@@ -10,6 +10,7 @@ import { Logos } from "@/components/sections/logos";
 import { Process } from "@/components/sections/process";
 import { SectionGlow } from "@/components/sections/section-glow";
 import { ServicesOverview } from "@/components/sections/services-overview";
+import { WearCover } from "@/components/sections/wear-cover";
 import { WhyUs } from "@/components/sections/why-us";
 import type { Locale } from "@/lib/config";
 import { buildMetadata } from "@/lib/seo";
@@ -41,6 +42,7 @@ export default async function Home({
 
   return (
     <main className="relative isolate overflow-x-clip">
+      <WearCover />
       <Hero />
       <Logos />
       <ServicesOverview />

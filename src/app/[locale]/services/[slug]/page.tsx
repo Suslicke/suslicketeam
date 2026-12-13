@@ -26,7 +26,7 @@ const PROCESS_STEPS = ["discovery", "design", "build", "launch"] as const;
  * CaseCard renders them without a live link.
  */
 const RELEVANT_CASES: Record<string, readonly CaseSlug[]> = {
-  landing: ["nda-furniture", "scioffice", "suslicke", "python-guide", "web-interview"],
+  landing: ["wear", "nda-furniture", "scioffice", "suslicke", "python-guide", "web-interview"],
   "web-apps": [
     "cave-boulder",
     "xaid",

@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("home page", () => {
+  test("the shop CTA is reachable above the cookie banner on a small phone", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/ru");
+    await expect(page.getByTestId("consent-banner")).toBeVisible();
+    const cta = page.getByText("Перейти в магазин", { exact: true });
+    await expect(cta).toBeInViewport({ ratio: 1 });
+    await cta.click({ trial: true });
+  });
+
   test("renders hero, services, cases, faq and a WhatsApp CTA", async ({
     page,
   }) => {
@@ -10,6 +19,11 @@ test.describe("home page", () => {
     // Assert against the raw response body before any client hydration.
     const html = (await response?.text()) ?? "";
     expect(html).toContain("приносят клиентов");
+    expect(html).toContain("https://wear.suslicketeam.com/");
+    const shop = page.locator("main a").first();
+    await expect(shop).toHaveAttribute("href", "https://wear.suslicketeam.com/");
+    await expect(shop).toContainText("Перейти в магазин");
+    await expect(shop).toBeInViewport();
 
     // Hero headline visible without waiting for the canvas to mount.
     const heading = page.getByRole("heading", {
@@ -30,9 +44,8 @@ test.describe("home page", () => {
     // Live-projects section: "open site" links point to real, verifiable
     // project URLs the visitor can open and check.
     await expect(page.getByText("Живые проекты, а не")).toBeVisible();
-    await expect(
-      page.locator('a[href="https://exchange-bridge.com"]').first(),
-    ).toBeVisible();
+    await expect(page.locator('a[href="https://wear.suslicketeam.com/"]')).toHaveCount(3);
+    await expect(page.locator('a[href="https://exchange-bridge.com"]')).toHaveCount(0);
 
     // FAQ accordion expands on click.
     const firstQuestion = page

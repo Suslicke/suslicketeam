@@ -28,6 +28,11 @@
     "decline": "Decline"
   },
   "home": {
+    "wear": {
+      "description": "Graphic tees with original prints from Almaty",
+      "cta": "Visit the shop",
+      "visualization": "Mockup"
+    },
     "hero": {
       "eyebrow": "Development studio · Kazakhstan & worldwide",
       "headline": "Websites and web apps that bring you clients",
@@ -153,6 +158,19 @@
     }
   },
   "cases": {
+    "wear": {
+      "title": "SuslickeTEAM WEAR",
+      "summary": "The online shop for our clothing brand in Almaty. Shoppers can pick a single tee or put together a pair and send their order via WhatsApp.",
+      "task": "Show how each print looks on a tee and make it easy to order two different designs together. Shoppers need to see where the print sits, which size they chose for each shirt and what the pair costs in their currency.",
+      "solution": "We linked the lookbook to the catalog. Each product page shows the artwork, the entire shirt and a mockup on a model. Shoppers can choose a different size for each tee. The shop displays prices in tenge, rubles or US dollars and drafts a WhatsApp message.",
+      "result": "Shoppers can share a single tee or a custom pair with one link. Their WhatsApp message already includes the chosen prints and sizes, ready to review and send.",
+      "approach": "We built the prototype directly in code, linking lookbook images to product pages. We kept language and currency independent so shoppers can browse in English and see prices in tenge, for example.",
+      "metrics": {
+        "languages": "Russian, Kazakh and English",
+        "currencies": "Prices in KZT, RUB and USD"
+      },
+      "technologies": "HTML, CSS, JavaScript, Canvas, WhatsApp, Rybbit"
+    },
     "cave-boulder": {
       "title": "Cave Boulder",
       "summary": "A digital ecosystem for a climbing gym in Almaty: website, mobile app, member web portal, staff admin, competition app and digital sign-up form — on one backend integrated with Altegio CRM.",

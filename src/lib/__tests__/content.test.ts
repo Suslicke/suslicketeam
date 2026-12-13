@@ -29,8 +29,9 @@ describe("services content", () => {
 });
 
 describe("cases content", () => {
-  test("returns all 13 cases", () => {
-    expect(getCases()).toHaveLength(13);
+  test("returns all 14 cases with WEAR first", () => {
+    expect(getCases()).toHaveLength(14);
+    expect(getCases()[0].slug).toBe("wear");
   });
 
   test("the NDA case is confidential with no public url", () => {
@@ -41,7 +42,7 @@ describe("cases content", () => {
 
   test("getPublicCases excludes NDA and offline cases", () => {
     const publicCases = getPublicCases();
-    expect(publicCases).toHaveLength(10);
+    expect(publicCases).toHaveLength(11);
     expect(publicCases.some((c) => c.slug === "nda-furniture")).toBe(false);
     expect(publicCases.some((c) => c.slug === "nda-school")).toBe(false);
     // Offline project: no live link, but not NDA either.
@@ -49,13 +50,14 @@ describe("cases content", () => {
     expect(publicCases.every((c) => c.url)).toBe(true);
   });
 
-  test("returns exactly 4 featured cases", () => {
-    const featured = getFeaturedCases().map((c) => c.slug).sort();
+  test("features WEAR before the other four projects", () => {
+    const featured = getFeaturedCases().map((c) => c.slug);
     expect(featured).toEqual([
-      "ai-diagnostic",
+      "wear",
       "cave-boulder",
-      "loyrush",
       "xaid",
+      "loyrush",
+      "ai-diagnostic",
     ]);
   });
 

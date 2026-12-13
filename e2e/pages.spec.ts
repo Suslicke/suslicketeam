@@ -20,25 +20,24 @@ test.describe("inner pages", () => {
     ).toBeVisible();
   });
 
-  test("cases grid shows all 12 cases and a detail page renders a live link", async ({
+  test("WEAR leads the portfolio and links to the shop", async ({
     page,
   }) => {
     await page.goto("/ru/cases");
 
-    // Twelve case cards, each linking to /ru/cases/<slug>.
     const caseLinks = page.locator('a[href^="/ru/cases/"]');
-    await expect(caseLinks).toHaveCount(12);
+    await expect(caseLinks).toHaveCount(14);
+    await expect(caseLinks.first()).toHaveAttribute("href", "/ru/cases/wear");
 
-    // LoyRush detail page.
-    await page.goto("/ru/cases/loyrush");
+    await page.goto("/ru/cases/wear");
     await expect(
-      page.getByRole("heading", { name: "LoyRush", level: 1 }),
+      page.getByRole("heading", { name: "SuslickeTEAM WEAR", level: 1 }),
     ).toBeVisible();
 
     // A prominent live-link button to the production site (rel=noopener).
     const live = page.locator("a[data-live-link]");
     await expect(live).toBeVisible();
-    await expect(live).toHaveAttribute("href", "https://loyrush.com");
+    await expect(live).toHaveAttribute("href", "https://wear.suslicketeam.com/");
     await expect(live).toHaveAttribute("rel", /noopener/);
   });
 

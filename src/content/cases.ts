@@ -8,6 +8,7 @@
  * page preview. `tags` are tech/stack labels rendered as-is (not translated).
  */
 export type CaseSlug =
+  | "wear"
   | "cave-boulder"
   | "suslicke"
   | "animeenigma"
@@ -45,6 +46,7 @@ export interface CaseItem {
  * stays the routing key.
  */
 export const CASE_DISPLAY_NAMES: Record<CaseSlug, string> = {
+  wear: "SuslickeTEAM WEAR",
   "cave-boulder": "Cave Boulder",
   suslicke: "suslicke.com",
   animeenigma: "AnimeEnigma",
@@ -60,7 +62,17 @@ export const CASE_DISPLAY_NAMES: Record<CaseSlug, string> = {
   admp: "admp.pro",
 };
 
+export const wearCase: CaseItem = {
+  slug: "wear",
+  url: "https://wear.suslicketeam.com/",
+  tags: ["E-commerce", "JavaScript", "Canvas", "WhatsApp"],
+  metrics: ["languages", "currencies"],
+  featured: true,
+  year: 2026,
+};
+
 export const cases: readonly CaseItem[] = [
+  wearCase,
   {
     slug: "cave-boulder",
     url: "https://caveboulder.kz",

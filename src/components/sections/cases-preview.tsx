@@ -29,7 +29,7 @@ export async function CasesPreview() {
 
         <Stagger className="mt-14 grid gap-5 sm:grid-cols-2">
           {featured.map((c) => (
-            <StaggerItem as="li" key={c.slug}>
+            <StaggerItem as="li" key={c.slug} className="sm:first:col-span-2">
               <CaseCard
                 slug={c.slug}
                 title={tc(`${c.slug}.title`)}

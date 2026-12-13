@@ -30,8 +30,8 @@ export async function LiveProjects() {
           {projects.map((project) => (
             <StaggerItem as="li" key={project.slug}>
               <Card className="h-full gap-3 p-5 transition-all hover:-translate-y-1 hover:ring-brand/40">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-base font-semibold text-balance">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h3 className="font-display text-base font-semibold text-balance wrap-anywhere">
                     {CASE_DISPLAY_NAMES[project.slug]}
                   </h3>
                   <span className="shrink-0 text-xs text-muted-foreground">

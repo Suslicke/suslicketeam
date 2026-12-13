@@ -6,8 +6,8 @@ import { MessengerCTA } from "@/components/messenger-cta";
 import { CtaGlow } from "@/components/motion/cta-glow";
 
 /**
- * Home hero. Rendered as a Server Component so the headline + CTAs are present in
- * the initial HTML (the headline is the LCP element). The animated constellation
+ * Studio introduction. Rendered on the server so the headline + CTAs are present
+ * in the initial HTML. The animated constellation
  * is mounted client-side behind the content via `ConstellationMount` and never
  * blocks first paint.
  *
@@ -29,7 +29,7 @@ export async function Hero() {
       />
       <ConstellationMount />
 
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 py-24 text-center sm:py-32 lg:py-40">
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 py-12 text-center sm:py-16">
         <span className="inline-flex items-center rounded-full border border-border/70 bg-background/40 px-3 py-1 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur-sm">
           {t("eyebrow")}
         </span>
